@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Cyber Incident System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="page-header">
+        <div>
+            <h1>Cyber Incident Dashboard</h1>
+            <p>Welcome, <strong id="userName"></strong> (<span id="userRole"></span>)</p>
+        </div>
+        <div class="nav-actions">
+            <a class="link-button" href="report.html">Report Incident</a>
+            <button class="secondary-button" onclick="logoutUser()">Logout</button>
+        </div>
+    </header>
+    <main class="dashboard-grid">
+        <section class="panel alerts-panel">
+            <div class="panel-header">
+                <h2>Live Alerts</h2>
+                <span class="small-text">Updated every 5 seconds</span>
+            </div>
+            <div id="alerts" class="alerts-list"></div>
+        </section>
+        <section id="reportPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>Report New Incident</h2>
+            </div>
+            <form id="reportForm" onsubmit="reportIncident(); return false;">
+                <label for="title">Title</label>
+                <input id="title" placeholder="Phishing email attempt" required>
+                <label for="description">Description</label>
+                <textarea id="description" rows="4" placeholder="Describe what happened"></textarea>
+                <label for="type">Incident Type</label>
+                <select id="type">
+                    <option value="phishing">Phishing</option>
+                    <option value="malware">Malware</option>
+                    <option value="unauthorized access">Unauthorized Access</option>
+                    <option value="data leak">Data Leak</option>
+                    <option value="suspicious">Suspicious Activity</option>
+                </select>
+                <button type="submit" class="primary-button">Submit Report</button>
+            </form>
+        </section>
+        <section id="adminPanel" class="panel hidden">
+            <div class="panel-header">
+                <h2>Admin Controls</h2>
+                <span class="small-text">Incident filters and manual alert workflow</span>
+            </div>
+            <div class="inline-filters">
+                <select id="filterType" onchange="refreshIncidents()">
+                    <option value="">All Types</option>
+                    <option value="phishing">Phishing</option>
+                    <option value="malware">Malware</option>
+                    <option value="unauthorized access">Unauthorized Access</option>
+                    <option value="data leak">Data Leak</option>
+                    <option value="suspicious">Suspicious</option>
+                </select>
+                <select id="filterSeverity" onchange="refreshIncidents()">
+                    <option value="">All Severities</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <select id="filterStatus" onchange="refreshIncidents()">
+                    <option value="">All Status</option>
+                    <option value="reported">Reported</option>
+                    <option value="investigating">Investigating</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+            <form onsubmit="sendManualAlert(event)">
+                <label for="manualAlert">Manual Alert Message</label>
+                <textarea id="manualAlert" placeholder="Urgent security advisory" rows="3"></textarea>
+                <button type="submit" class="secondary-button">Send Alert</button>
+            </form>
+        </section>
+        <section class="panel incident-list-panel">
+            <div class="panel-header">
+                <h2>Incident Tracker</h2>
+                <span class="small-text">Refreshes every 12 seconds</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Severity</th>
+                            <th>Risk</th>
+                            <th>Status</th>
+                            <th>Reporter</th>
+                            <th>Opened</th>
+                            <th>Updated</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incidentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="js/auth.js"></script>
+    <script src="js/incidents.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+
+</html>

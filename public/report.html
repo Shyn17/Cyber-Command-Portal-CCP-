@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident - AI Cyber Incident System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="page-header">
+        <div>
+            <h1>Report Incident</h1>
+            <p>Reporting as <strong id="reportUser"></strong></p>
+        </div>
+        <div class="nav-actions">
+            <a class="link-button" href="dashboard.html">Dashboard</a>
+            <button class="secondary-button" onclick="logoutUser()">Logout</button>
+        </div>
+    </header>
+    <main class="report-grid">
+        <section class="panel">
+            <form id="reportForm" onsubmit="submitReport(event)">
+                <label for="title">Incident Title</label>
+                <input id="title" placeholder="Phishing email attempt" required>
+                <label for="description">Incident Description</label>
+                <textarea id="description" rows="5" placeholder="Details about the suspicious event" required></textarea>
+                <label for="type">Incident Type</label>
+                <select id="type">
+                    <option value="phishing">Phishing</option>
+                    <option value="malware">Malware</option>
+                    <option value="unauthorized access">Unauthorized Access</option>
+                    <option value="data leak">Data Leak</option>
+                    <option value="suspicious">Suspicious Activity</option>
+                </select>
+                <button type="submit" class="primary-button">Send Report</button>
+            </form>
+            <p id="reportMessage" class="form-message"></p>
+        </section>
+        <section class="panel alerts-panel">
+            <div class="panel-header">
+                <h2>Live Alerts</h2>
+                <span class="small-text">Updated every 5 seconds</span>
+            </div>
+            <div id="alerts" class="alerts-list"></div>
+        </section>
+    </main>
+    <script src="js/auth.js"></script>
+    <script src="js/incidents.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/report.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initReportPage);
+    </script>
+</body>
+
+</html>
